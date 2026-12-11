@@ -1,0 +1,187 @@
+
+/* =================================
+   RURAL ERP - GLOBAL ANIMATIONS
+================================= */
+
+:root {
+  --animation-green: #20B99A;
+  --animation-dark: #123D35;
+}
+
+/* Page entrance */
+.admin-orders,
+.admin-dashboard,
+.customer-dashboard,
+.admin-inventory,
+.admin-products {
+  animation: pageEnter 0.65s ease both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth card entrance */
+.orders-summary-card,
+.stat-card,
+.dashboard-card,
+.inventory-card,
+.product-card {
+  animation: cardEnter 0.65s ease both;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.orders-summary-card:nth-child(1) { animation-delay: 0.05s; }
+.orders-summary-card:nth-child(2) { animation-delay: 0.12s; }
+.orders-summary-card:nth-child(3) { animation-delay: 0.19s; }
+.orders-summary-card:nth-child(4) { animation-delay: 0.26s; }
+.orders-summary-card:nth-child(5) { animation-delay: 0.33s; }
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Premium card hover */
+.orders-summary-card:hover,
+.stat-card:hover,
+.dashboard-card:hover,
+.inventory-card:hover,
+.product-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(32, 185, 154, 0.4);
+  box-shadow: 0 12px 28px rgba(18, 61, 53, 0.10);
+}
+
+/* Table row entrance */
+.admin-full-orders-table tbody tr {
+  animation: rowEnter 0.45s ease both;
+  transition: background 0.25s ease;
+}
+
+.admin-full-orders-table tbody tr:hover {
+  background: #F0FAF6;
+}
+
+@keyframes rowEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Buttons */
+button,
+.btn,
+button[type="submit"] {
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    background-color 0.22s ease;
+}
+
+button:hover:not(:disabled),
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+button:active:not(:disabled),
+.btn:active {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Form controls */
+input,
+select,
+textarea {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--animation-green);
+  box-shadow: 0 0 0 3px rgba(32, 185, 154, 0.12);
+}
+
+/* Modal entrance */
+.modal,
+.modal-content,
+.dialog {
+  animation: modalEnter 0.3s ease both;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Smooth links */
+a {
+  transition: color 0.2s ease;
+}
+
+/* Loading animation */
+.spin {
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Gentle highlight */
+@keyframes softPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(32, 185, 154, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(32, 185, 154, 0.08);
+  }
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

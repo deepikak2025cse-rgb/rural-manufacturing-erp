@@ -1,0 +1,483 @@
+
+/* ==========================================
+   RURAL ERP — ADMIN ORDERS
+   Premium animations and interactions
+========================================== */
+
+.admin-orders {
+  width: 100%;
+  min-width: 0;
+  animation: ordersPageEnter 0.55s ease both;
+}
+
+@keyframes ordersPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* PAGE HEADING */
+
+.orders-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.orders-page-heading h1 {
+  margin: 0;
+  color: #123D35;
+  font-family: 'Manrope', sans-serif;
+  font-size: 29px;
+  font-weight: 800;
+}
+
+/* ==========================================
+   ANIMATED SUMMARY CARDS
+========================================== */
+
+.orders-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.orders-summary-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  padding: 20px;
+  background: linear-gradient(145deg, #FFFFFF 0%, #FCFEFC 100%);
+  border: 1px solid #E8ECE4;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(28, 59, 44, 0.035);
+
+  animation: orderCardEnter 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+/* Staggered card entrance */
+
+.orders-summary-card:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.orders-summary-card:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.orders-summary-card:nth-child(3) {
+  animation-delay: 0.19s;
+}
+
+.orders-summary-card:nth-child(4) {
+  animation-delay: 0.26s;
+}
+
+.orders-summary-card:nth-child(5) {
+  animation-delay: 0.33s;
+}
+
+@keyframes orderCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* DARKER MAIN DECORATIVE BUBBLE */
+
+.orders-summary-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 100px;
+  height: 100px;
+  right: -35px;
+  bottom: -45px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(32, 185, 154, 0.28) 0%,
+    rgba(32, 185, 154, 0.18) 35%,
+    rgba(32, 185, 154, 0.09) 60%,
+    rgba(32, 185, 154, 0) 78%
+  );
+  animation: orderCircleFloat 5s ease-in-out infinite;
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
+}
+
+/* DARKER SECOND DECORATIVE BUBBLE */
+
+.orders-summary-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 45px;
+  height: 45px;
+  right: 22px;
+  top: 18px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(32, 185, 154, 0.16) 0%,
+    rgba(32, 185, 154, 0.08) 55%,
+    rgba(32, 185, 154, 0) 78%
+  );
+  transition: transform 0.35s ease;
+}
+
+@keyframes orderCircleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* Hover effect */
+
+.orders-summary-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(32, 185, 154, 0.5);
+  background: #FFFFFF;
+  box-shadow:
+    0 14px 30px rgba(18, 61, 53, 0.09),
+    0 0 0 3px rgba(32, 185, 154, 0.045);
+}
+
+.orders-summary-card:hover::before {
+  transform: scale(1.45);
+}
+
+.orders-summary-card:hover::after {
+  transform: scale(1.35);
+}
+
+.orders-summary-card span {
+  position: relative;
+  display: block;
+  color: #829087;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+
+.orders-summary-card:hover span {
+  color: #477665;
+}
+
+.orders-summary-card strong {
+  position: relative;
+  display: block;
+  margin-top: 12px;
+  color: #123D35;
+  font-family: 'Manrope', sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  transform-origin: left center;
+  animation: orderNumberEnter 0.7s ease both;
+}
+
+@keyframes orderNumberEnter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.orders-summary-card:hover strong {
+  color: #16866B;
+}
+
+/* ==========================================
+   ORDERS PANEL
+========================================== */
+
+.admin-orders-panel {
+  padding: 23px;
+  transition: box-shadow 0.3s ease;
+}
+
+.admin-orders-panel:hover {
+  box-shadow: 0 9px 25px rgba(18, 61, 53, 0.055);
+}
+
+.orders-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.orders-result-count {
+  color: #829087;
+  font-size: 14px;
+}
+
+/* ==========================================
+   ORDERS TABLE
+========================================== */
+
+.admin-full-orders-table {
+  min-width: 1100px;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.admin-full-orders-table th {
+  font-size: 15px !important;
+  font-weight: 800;
+  padding: 18px 16px !important;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.admin-full-orders-table td {
+  font-size: 16px !important;
+  font-weight: 500;
+  line-height: 1.7;
+  padding: 20px 16px !important;
+  vertical-align: middle;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.admin-full-orders-table tbody tr {
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+  animation: orderRowEnter 0.45s ease both;
+}
+
+.admin-full-orders-table tbody tr:nth-child(1) {
+  animation-delay: 0.04s;
+}
+
+.admin-full-orders-table tbody tr:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.admin-full-orders-table tbody tr:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.admin-full-orders-table tbody tr:nth-child(4) {
+  animation-delay: 0.16s;
+}
+
+.admin-full-orders-table tbody tr:nth-child(5) {
+  animation-delay: 0.20s;
+}
+
+@keyframes orderRowEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.admin-full-orders-table tbody tr:hover {
+  background: #F0FAF6;
+}
+
+.admin-full-orders-table tbody tr:hover td {
+  color: #315B4D;
+}
+
+.admin-full-orders-table td:first-child {
+  font-size: 16px !important;
+  font-weight: 800;
+  color: #123D35;
+  white-space: nowrap;
+}
+
+.admin-full-orders-table td strong,
+.admin-full-orders-table td b {
+  font-size: 16px !important;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.admin-full-orders-table td small {
+  display: inline-block;
+  font-size: 13px !important;
+  line-height: 1.5;
+}
+
+.admin-full-orders-table td:nth-child(4),
+.admin-full-orders-table td:nth-child(5) {
+  font-size: 16px !important;
+  font-weight: 700;
+}
+
+/* ==========================================
+   ORDER STATUS DROPDOWN
+========================================== */
+
+.admin-status-select {
+  max-width: 175px;
+  padding: 11px 12px;
+  border: 1px solid #DDE8E1;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #315B4D;
+  font-family: inherit;
+  font-size: 14px !important;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.admin-status-select:hover:not(:disabled) {
+  border-color: #A8D2BE;
+  background: #FAFEFB;
+}
+
+.admin-status-select:focus {
+  border-color: #20B99A;
+  box-shadow: 0 0 0 3px rgba(32, 185, 154, 0.13);
+}
+
+.admin-status-select:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.status-saving {
+  display: block;
+  margin-top: 6px;
+  color: #16866B;
+  font-size: 12px;
+  animation: savingPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes savingPulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   ERROR MESSAGE
+========================================== */
+
+.orders-error {
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  border: 1px solid #F2CECA;
+  border-radius: 9px;
+  background: #FCEBE9;
+  color: #A33D38;
+  font-size: 14px;
+  animation: ordersPageEnter 0.3s ease;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1100px) {
+  .orders-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .orders-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .orders-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .orders-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .orders-summary-card {
+    padding: 15px;
+  }
+
+  .orders-summary-card strong {
+    font-size: 21px;
+  }
+
+  .admin-orders-panel {
+    padding: 15px;
+  }
+
+  .orders-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-full-orders-table td {
+    font-size: 15px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .orders-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-orders *,
+  .admin-orders *::before,
+  .admin-orders *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
