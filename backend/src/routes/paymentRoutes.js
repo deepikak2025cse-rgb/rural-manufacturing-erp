@@ -4,7 +4,7 @@ import mongoose from "mongoose";
 import Payment from "../models/Payment.js";
 import Artisan from "../models/Artisan.js";
 import { protect, adminOnly } from "../middleware/authMiddleware.js";
-import Payment from "../models/Payment.js";
+
 const router = express.Router();
 
 router.use(protect, adminOnly);
