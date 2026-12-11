@@ -1,4 +1,4 @@
-
+﻿
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Search,
@@ -15,7 +15,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 import "./AdminAssistance.css";
 
-const API_URL = "http://localhost:5000/api/assistance";
+const API_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_URL || "http://localhost:5000/api") + "/assistance";
 
 const initialRequests = [
   {
@@ -102,7 +102,7 @@ function getArray(result) {
 }
 
 function formatDate(value) {
-  if (!value) return "—";
+  if (!value) return "â€”";
 
   const date = new Date(value);
 
@@ -339,12 +339,12 @@ export default function AdminAssistance() {
         <span>
           {demoMode ? (
             <>
-              <strong>DEMO MODE</strong> — Sample requests are displayed.
+              <strong>DEMO MODE</strong> â€” Sample requests are displayed.
               Changes to sample records are not saved.
             </>
           ) : (
             <>
-              <strong>LIVE DATA</strong> — Connected to the assistance database.
+              <strong>LIVE DATA</strong> â€” Connected to the assistance database.
             </>
           )}
         </span>
@@ -706,3 +706,4 @@ export default function AdminAssistance() {
     </div>
   );
 }
+

@@ -1,10 +1,10 @@
-
+﻿
 import { useEffect, useMemo, useState } from "react";
 import { Search, RefreshCw, ShoppingBag } from "lucide-react";
 import { useAuth } from "../context/AuthContext.jsx";
 import "./AdminOrders.css";
 
-const API_URL = "http://localhost:5000/api/orders";
+const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000/api") + "/orders";
 
 const STATUSES = [
   "Pending",
@@ -22,7 +22,7 @@ function formatCurrency(value) {
 }
 
 function formatDate(value) {
-  if (!value) return "—";
+  if (!value) return "â€”";
 
   return new Date(value).toLocaleDateString("en-IN", {
     day: "2-digit",
@@ -274,3 +274,4 @@ export default function AdminOrders() {
     </div>
   );
 }
+

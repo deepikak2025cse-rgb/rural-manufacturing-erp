@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useNavigate } from "react-router-dom";
@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import "./CustomerDashboard.css";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 function formatCurrency(value) {
   return new Intl.NumberFormat("en-IN", {
@@ -26,7 +26,7 @@ function formatCurrency(value) {
 }
 
 function formatDate(value) {
-  if (!value) return "—";
+  if (!value) return "â€”";
   return new Date(value).toLocaleDateString("en-IN", {
     day: "2-digit",
     month: "short",
@@ -240,7 +240,7 @@ function CustomerDashboard() {
               </label>
 
               <label>
-                Order amount (₹)
+                Order amount (â‚¹)
                 <input
                   name="amount"
                   type="number"
@@ -383,7 +383,7 @@ function CustomerDashboard() {
         </section>
 
         <footer className="customer-footer">
-          RuralERP · Customer Portal · Your orders, transparently managed.
+          RuralERP Â· Customer Portal Â· Your orders, transparently managed.
         </footer>
       </main>
     </div>
@@ -391,3 +391,4 @@ function CustomerDashboard() {
 }
 
 export default CustomerDashboard;
+

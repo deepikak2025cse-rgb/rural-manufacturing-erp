@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useMemo, useState } from "react";
 import {
   Wallet, IndianRupee, Clock, CheckCircle2, Search,
@@ -8,7 +8,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 import "./AdminPayments.css";
 
-const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 const money = (value) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -444,16 +444,16 @@ export default function AdminPayments() {
                   <select name="artisanId" value={form.artisanId} onChange={handleChange}
                     required disabled={!!editing}>
                     <option value="">Select artisan</option>
-                    {artisans.map((a) => <option key={a._id} value={a._id}>{a.name} — {a.village}</option>)}
+                    {artisans.map((a) => <option key={a._id} value={a._id}>{a.name} â€” {a.village}</option>)}
                   </select>
                 </label>
                 <label>Payroll Period
                   <input type="month" name="payrollPeriod" value={form.payrollPeriod} onChange={handleChange} required />
                 </label>
-                <label>Total Wage (₹)
+                <label>Total Wage (â‚¹)
                   <input type="number" name="amount" min="0.01" step="0.01" value={form.amount} onChange={handleChange} required />
                 </label>
-                <label>Amount Paid (₹)
+                <label>Amount Paid (â‚¹)
                   <input type="number" name="amountPaid" min="0" step="0.01" value={form.amountPaid} onChange={handleChange} required />
                 </label>
                 <label>Payment Method
@@ -492,3 +492,4 @@ export default function AdminPayments() {
     </div>
   );
 }
+

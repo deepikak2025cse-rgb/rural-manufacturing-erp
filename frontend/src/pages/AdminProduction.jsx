@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useMemo, useState } from "react";
 import {
   Activity,
@@ -23,7 +23,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 import "./AdminProduction.css";
 
-const API_BASE = "http://localhost:5000/api";
+const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 // Presentation-only records. These are never sent to MongoDB.
 const demoJobs = [
@@ -1100,3 +1100,4 @@ function AdminProduction() {
 }
 
 export default AdminProduction;
+

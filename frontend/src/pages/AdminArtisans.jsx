@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useMemo, useState } from "react";
 import {
   Users, UserPlus, Search, RefreshCw, Pencil, Trash2, X,
@@ -8,7 +8,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 import "./AdminArtisans.css";
 
-const API_URL = "http://localhost:5000/api/artisans";
+const API_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_URL || "http://localhost:5000/api") + "/artisans";
 
 const emptyForm = {
   name: "",
@@ -99,7 +99,7 @@ const demoArtisans = [
 ];
 
 const formatDate = (value) => {
-  if (!value) return "—";
+  if (!value) return "â€”";
   return new Date(value).toLocaleDateString("en-IN", {
     day: "2-digit",
     month: "short",
@@ -478,7 +478,7 @@ export default function AdminArtisans() {
                           </div>
                         </div>
                       </td>
-                      <td>₹{Number(a.dailyWage || 0).toLocaleString("en-IN")}</td>
+                      <td>â‚¹{Number(a.dailyWage || 0).toLocaleString("en-IN")}</td>
                       <td>
                         <span className={`artisan-status ${a.status === "Active" ? "active" : "inactive"}`}>
                           {a.status}
@@ -501,7 +501,7 @@ export default function AdminArtisans() {
 
       <div className="artisan-footer">
         <span><Clock3 size={15} /> Workforce overview</span>
-        <span>RuralERP · Artisan Management</span>
+        <span>RuralERP Â· Artisan Management</span>
       </div>
 
       {showForm && (
@@ -569,7 +569,7 @@ export default function AdminArtisans() {
                   <label>Completed work
                     <input type="number" min="0" value={form.completedWork} onChange={e => updateField("completedWork", e.target.value)} />
                   </label>
-                  <label>Daily wage (₹)
+                  <label>Daily wage (â‚¹)
                     <input type="number" min="0" value={form.dailyWage} onChange={e => updateField("dailyWage", e.target.value)} />
                   </label>
                   <label>Status
@@ -598,3 +598,4 @@ export default function AdminArtisans() {
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-
+﻿
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity,
@@ -24,7 +24,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 import "./AdminInsights.css";
 
-const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const demoData = {
   orders: [
@@ -424,8 +424,8 @@ export default function AdminInsights() {
         <div>
           <strong>Your business at a glance</strong>
           <p>
-            {stats.totalOrders} orders · {stats.totalInventory} inventory items ·{" "}
-            {stats.totalProduction} production jobs · {stats.totalArtisans} artisans
+            {stats.totalOrders} orders Â· {stats.totalInventory} inventory items Â·{" "}
+            {stats.totalProduction} production jobs Â· {stats.totalArtisans} artisans
           </p>
         </div>
         <div className="insights-updated">
@@ -647,3 +647,4 @@ export default function AdminInsights() {
     </div>
   );
 }
+

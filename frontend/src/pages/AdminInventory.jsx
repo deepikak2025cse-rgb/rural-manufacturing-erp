@@ -1,4 +1,4 @@
-
+﻿
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Search,
@@ -15,7 +15,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 import "./AdminInventory.css";
 
-const API_URL = "http://localhost:5000/api/inventory";
+const API_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_URL || "http://localhost:5000/api") + "/inventory";
 
 const EMPTY_FORM = {
   productName: "",
@@ -544,7 +544,7 @@ export default function AdminInventory() {
                 </label>
 
                 <label>
-                  Unit Price (₹) *
+                  Unit Price (â‚¹) *
                   <input
                     type="number"
                     name="unitPrice"
@@ -606,3 +606,4 @@ export default function AdminInventory() {
     </div>
   );
 }
+

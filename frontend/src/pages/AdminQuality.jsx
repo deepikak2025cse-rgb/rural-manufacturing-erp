@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useMemo, useState } from "react";
 import {
   Activity,
@@ -23,7 +23,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 import "./AdminQuality.css";
 
-const API_BASE = "http://localhost:5000/api";
+const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const demoInspections = [
   {
@@ -492,7 +492,7 @@ function AdminQuality() {
             <div><XCircle size={21} /></div>
           </div>
           <strong>{stats.failed.toLocaleString("en-IN")}</strong>
-          <small>{stats.failedRecords} failed records · {stats.rework} rework</small>
+          <small>{stats.failedRecords} failed records Â· {stats.rework} rework</small>
         </div>
       </div>
 
@@ -657,7 +657,7 @@ function AdminQuality() {
                     </td>
                     <td>
                       <span className="quality-person"><UserRound size={14} />{item.artisanName || "Unassigned"}</span>
-                      <small className="quality-inspector">By {item.inspectorName || "—"}</small>
+                      <small className="quality-inspector">By {item.inspectorName || "â€”"}</small>
                     </td>
                     <td>
                       <strong>{item.passedQuantity} / {item.quantityInspected}</strong>
@@ -857,3 +857,4 @@ function AdminQuality() {
 }
 
 export default AdminQuality;
+
